@@ -19,7 +19,7 @@ fi
 
 source ~/.p10k.zsh
 
-if [[ "$(uname)" == "Darwin" ]]; then
+if [[ $OSTYPE == darwin* ]]; then
   source "$(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme"
 else
   source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
