@@ -56,7 +56,7 @@ function goto() {
 }
 
 function pwy() {
-    if [[ "$(uname)" == "Darwin" ]]; then
+    if [[ $OSTYPE == darwin* ]]; then
         echo "$PWD" | pbcopy
     else
         echo "$PWD" | xclip -sel clip

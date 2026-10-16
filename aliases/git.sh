@@ -190,7 +190,7 @@ function gsquash() {
 function gcy() {
     local branch
     branch=$(git branch --show-current | tr -d '\n')
-    if [[ "$(uname)" == "Darwin" ]]; then
+    if [[ $OSTYPE == darwin* ]]; then
         echo -n "$branch" | pbcopy
     else
         echo -n "$branch" | xclip -sel clip
@@ -200,7 +200,7 @@ function gcy() {
 function gcyss() {
     local branch
     branch=$(git rev-parse --short HEAD | tr -d '\n')
-    if [[ "$(uname)" == "Darwin" ]]; then
+    if [[ $OSTYPE == darwin* ]]; then
         echo -n "$branch" | pbcopy
     else
         echo -n "$branch" | xclip -sel clip

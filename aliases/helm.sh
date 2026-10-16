@@ -25,7 +25,7 @@ hd() {
 }
 
 hdy() {
-  if [[ "$(uname)" == "Darwin" ]]; then
+  if [[ $OSTYPE == darwin* ]]; then
     hd "$@" --no-color | pbcopy
   else
     hd "$@" --no-color | xclip -sel clip

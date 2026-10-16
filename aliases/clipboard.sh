@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 function cy() {
-  if [[ "$(uname)" == "Darwin" ]]; then
+  if [[ $OSTYPE == darwin* ]]; then
     pbcopy
   else
     xclip -sel clip

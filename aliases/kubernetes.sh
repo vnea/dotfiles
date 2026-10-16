@@ -29,7 +29,7 @@ function kny() {
     local namespace
     namespace=$(kubectl config view --minify --output 'jsonpath={..namespace}' | tr -d '\n')
 
-    if [[ "$(uname)" == "Darwin" ]]; then
+    if [[ $OSTYPE == darwin* ]]; then
         echo -n "$namespace" | pbcopy
     else
         echo -n "$namespace" | xclip -sel clip
