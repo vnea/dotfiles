@@ -20,7 +20,7 @@ fi
 source ~/.p10k.zsh
 
 if [[ $OSTYPE == darwin* ]]; then
-  source "$(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme"
+  source "$HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme"
 else
   source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 fi
@@ -39,8 +39,6 @@ plugins=(
 fpath=(~/dotfiles/zsh/zsh-completions $fpath)
 
 source $ZSH/oh-my-zsh.sh
-
-[[ -f ~/.zshenv  ]] && source ~/.zshenv
 
 # Autosuggest settings for performance (source: https://scottspence.com/posts/speeding-up-my-zsh-shell)
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE="20"
@@ -68,12 +66,27 @@ setopt HIST_IGNORE_SPACE
 ##############################
 # Load aliases
 ##############################
-for f in $(find ~/dotfiles/aliases -maxdepth 1 -name "*.sh"); do source $f; done
+for f in ~/dotfiles/aliases/*.sh(N); do source $f; done
 
 ##############################
 # tmux plugin conf
 ##############################
 export DISABLE_AUTO_TITLE="true"
+
+##############################
+# Cached init scripts
+##############################
+# Sources the output of `<cmd...>`, regenerating it only when the binary is newer than the cache
+_cached_init() {
+  local name=$1 bin=${commands[$2]}; shift
+  [[ -n $bin ]] || return
+  local cache=$HOME/.cache/zsh-init/$name.zsh
+  if [[ ! -s $cache || $bin -nt $cache ]]; then
+    mkdir -p ${cache:h}
+    "$@" >| $cache
+  fi
+  source $cache
+}
 
 ##############################
 # Bindings
@@ -84,7 +97,7 @@ bindkey -s "^F" "goto\n"
 ##############################
 # FZF
 ##############################
-source <(fzf --zsh)
+_cached_init fzf fzf --zsh
 
 export FZF_DEFAULT_OPTS="
   --multi
@@ -101,12 +114,13 @@ export FZF_CTRL_T_OPTS="--preview 'bat --style=numbers --color=always --line-ran
 ##############################
 # The Fuck
 ##############################
-eval $(thefuck --alias)
+# Lazy-loaded: the real alias is generated on first use
+fuck() { unfunction fuck; eval "$(thefuck --alias)"; fuck "$@"; }
 
 ##############################
 # Mise
 ##############################
-eval "$($(brew --prefix)/bin/mise activate zsh)"
+_cached_init mise mise activate zsh
 
 ##############################
 # NPM & Yarn
@@ -122,4 +136,4 @@ export NPM_CONFIG_IGNORE_SCRIPTS=true
 # export WORKON_HOME=$HOME/python/virtualenvs
 # source /usr/bin/virtualenvwrapper.sh
 
-if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+_cached_init wt wt config shell init zsh
