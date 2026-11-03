@@ -25,34 +25,31 @@ function def() {
 
 # shellcheck disable=SC2164
 function goto() {
-  workspace_folder=~/workspace
-
-  custom_folders=(
+  local workspace_folder=~/workspace
+  local -a custom_folders=(
     "$HOME/Documents/Obsidian Vault"
     "$HOME/dotfiles"
     "$HOME/Downloads"
+    "$HOME/.claude"
   )
 
-  folder_bookmarks=$(
-    fd . $workspace_folder --type directory --max-depth 1 |
-    sed -E 's/(.+workspace\/)(.+)\//\2/g' |
-    \cat - <(echo "$workspace_folder") |
-    \cat - <(printf '%s\n' "${custom_folders[@]}") |
-    sort
+  # Folder names in ~/workspace (:t keeps only the name), plus the extra folders, sorted
+  local -a bookmarks=(
+    $workspace_folder/*(/N:t)
+    $workspace_folder
+    $custom_folders
   )
 
-  selected_folder_bookmark=$(echo "$folder_bookmarks" | fzf)
-  if [ -z "$selected_folder_bookmark" ]; then
-      return
-  fi
+  local selected=$(print -rl -- ${(o)bookmarks} | fzf)
+  [[ -z $selected ]] && return
 
-  if [[ "$selected_folder_bookmark" == /* ]]; then
-    cd "$selected_folder_bookmark"
+  if [[ $selected == /* ]]; then
+    cd "$selected"
   else
-    cd "$workspace_folder/$selected_folder_bookmark"
+    cd "$workspace_folder/$selected"
   fi
 
-  tmux rename-window "$(basename "$PWD")"
+  tmux rename-window "${PWD:t}"
 }
 
 function pwy() {
