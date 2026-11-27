@@ -6,5 +6,9 @@ return {
         diff = {
             conflict_result_position = "center",
         },
+        explorer = {
+            position = "bottom", -- "left" or "bottom"
+            view_mode = "tree", -- "list" or "tree"
+        }
     }
 }
