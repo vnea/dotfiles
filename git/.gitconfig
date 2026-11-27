@@ -9,19 +9,13 @@
     autocrlf = input
     whitespace = fix,space-before-tab,-indent-with-non-tab,trailing-space
     editor = nvim
-    pager = delta --diff-so-fancy
+    pager = hunk pager
     excludesfile = ~/dotfiles/git/.gitignore-global
     attributesfile = ~/dotfiles/git/.gitattributes-global
 
 [delta]
     line-numbers = true
     side-by-side = true
-
-[pager]
-    blame  = delta
-    diff   = delta
-    reflog = delta
-    show   = delta
 
 [help]
     autocorrect = prompt

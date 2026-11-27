@@ -458,7 +458,7 @@ rm -rf ~/.config/worktrunk && stow worktrunk
 == Hammerspoon
 :sectnums!:
 
-Link: https://www.hammerspoon.org/
+Link: https://www.hammerspoon.org
 
 === Installation
 
@@ -466,3 +466,15 @@ Link: https://www.hammerspoon.org/
 ----
 rm -rf ~/.hammerspoon/init.lua && stow hammerspoon
 ----
+== Hunk
+:sectnums!:
+
+Link: https://www.hunk.dev
+
+=== Installation
+
+[source,shell]
+----
+rm -rf ~/.config/hunk/config.toml && stow hunk
+----
+

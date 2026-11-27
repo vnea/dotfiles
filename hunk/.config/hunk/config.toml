@@ -1,0 +1,34 @@
+theme = "delta"
+mode = "split"
+line_numbers = true
+wrap_lines = false
+animations = false
+hunk_headers = false
+
+menu_bar = false
+agent_notes = false
+copy_decorations = false
+cursor_line = "row"
+
+# https://github.com/modem-dev/hunk/blob/main/docs/keybindings.md
+[keybindings]
+"hunk.review.previousHunk" = ["[", "H"]
+"hunk.review.nextHunk" = ["]", "h"]
+
+[themes.delta]
+base = "monokai"
+label = "Delta"
+background = "#0d0d0d"
+panel = "#264f78"
+text = "#ffffff"
+panelAlt = "#1a1a1a"
+contextBg = "#0d0d0d"
+contextContentBg = "#0d0d0d"
+lineNumberBg = "#0d0d0d"
+addedBg = "#002800"
+addedContentBg = "#002800"
+removedBg = "#3f0001"
+removedContentBg = "#3f0001"
+addedSignColor = "#00ff00"
+removedSignColor = "#ff0000"
+lineNumberFg = "#444444"
