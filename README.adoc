@@ -466,6 +466,7 @@ Link: https://www.hammerspoon.org
 ----
 rm -rf ~/.hammerspoon/init.lua && stow hammerspoon
 ----
+
 == Hunk
 :sectnums!:
 
@@ -478,3 +479,14 @@ Link: https://www.hunk.dev
 rm -rf ~/.config/hunk/config.toml && stow hunk
 ----
 
+== Sofka
+:sectnums!:
+
+Link: https://github.com/nklmilojevic/sofka
+
+=== Installation
+
+[source,shell]
+----
+rm -rf ~/.config/sofka && stow sofka
+----

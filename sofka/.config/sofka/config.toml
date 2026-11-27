@@ -1,0 +1,2 @@
+# Start in the kubeconfig context namespace instead of the last one used in sofka
+prefer_context_namespace = true
