@@ -1,2 +1,6 @@
 # Start in the kubeconfig context namespace instead of the last one used in sofka
 prefer_context_namespace = true
+
+[debug]
+image = "nicolaka/netshoot:v0.17"
+profile = "general"
