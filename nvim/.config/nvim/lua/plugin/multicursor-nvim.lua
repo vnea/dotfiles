@@ -12,6 +12,11 @@ return {
         -- Add or skip cursor above/below the main cursor.
         set({ "n", "x" }, "<C-up>", function() mc.lineAddCursor(-1) end)
         set({ "n", "x" }, "<C-down>", function() mc.lineAddCursor(1) end)
+        -- In firenvim (browser), Hammerspoon/Karabiner remap Ctrl+Up/Down to Cmd+Up/Down
+        if vim.g.started_by_firenvim then
+            set({ "n", "x" }, "<D-up>", function() mc.lineAddCursor(-1) end)
+            set({ "n", "x" }, "<D-down>", function() mc.lineAddCursor(1) end)
+        end
         -- set({ "n", "x" }, "<leader><up>", function() mc.lineSkipCursor(-1) end)
         -- set({ "n", "x" }, "<leader><down>", function() mc.lineSkipCursor(1) end)
 
