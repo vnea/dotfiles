@@ -9,8 +9,8 @@ return {
                 winblend = 0,
             },
             keymaps = {
-                ["n"] = "move_next",
-                ["N"] = "move_prev",
+                ["move_next"] = "n",
+                ["move_prev"] = "N",
             },
         })
 
