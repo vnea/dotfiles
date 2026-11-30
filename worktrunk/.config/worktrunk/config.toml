@@ -1,6 +1,5 @@
 [post-start]
-# link = "ln -sfn {{ primary_worktree_path }}/mise.toml {{ worktree_path }}/mise.toml; ln -sfn {{ primary_worktree_path }}/.ignore {{ worktree_path }}/.ignore"
-link = "ln -sfn {{ primary_worktree_path }}/mise.toml {{ worktree_path }}/mise.toml"
+link = "ln -sfn {{ primary_worktree_path }}/mise.toml {{ worktree_path }}/mise.toml && ln -sfn {{ primary_worktree_path }}/.ignore {{ worktree_path }}/.ignore"
 
 [projects]
 

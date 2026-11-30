@@ -77,7 +77,7 @@ return {
                         show_empty = true,
                         hidden = true,
                         ignored = true,
-                        follow = false,
+                        follow = true,
                         supports_live = true,
                         exclude = {
                             ".git/",
