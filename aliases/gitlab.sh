@@ -6,6 +6,7 @@
 source ~/dotfiles/aliases/utils/open.sh
 
 alias gci="/opt/homebrew/bin/glab ci view"
+alias gpm="gp && mrc"
 
 #########################
 # Private functions
