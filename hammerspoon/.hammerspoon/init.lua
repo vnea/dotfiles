@@ -295,7 +295,7 @@ local hid = {
 local devices = {
   -- Built-in keyboard: swap fn and left control, right command -> right option -> right control
   {
-    matching = '{"Built-In":true}',
+    matching = '{"Built-In":true,"PrimaryUsagePage":1,"PrimaryUsage":6}',
     map = {
       { hid.fn, hid.left_control },
       { hid.left_control, hid.fn },
