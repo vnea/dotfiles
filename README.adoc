@@ -455,6 +455,7 @@ Link: https://worktrunk.dev
 rm -rf ~/.config/worktrunk && stow worktrunk
 ----
 
+:sectnums:
 == Hammerspoon
 :sectnums!:
 
@@ -467,6 +468,7 @@ Link: https://www.hammerspoon.org
 rm -rf ~/.hammerspoon/init.lua && stow hammerspoon
 ----
 
+:sectnums:
 == Hunk
 :sectnums!:
 
@@ -479,6 +481,7 @@ Link: https://www.hunk.dev
 rm -rf ~/.config/hunk/config.toml && stow hunk
 ----
 
+:sectnums:
 == Sofka
 :sectnums!:
 
