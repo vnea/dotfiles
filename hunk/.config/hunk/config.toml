@@ -1,9 +1,11 @@
 theme = "delta"
 mode = "split"
 line_numbers = true
+file_gap = 2
+hunk_gap = 2
 wrap_lines = false
 animations = false
-hunk_headers = false
+hunk_headers = true
 
 menu_bar = false
 agent_notes = false
@@ -14,14 +16,17 @@ cursor_line = "row"
 [keybindings]
 "hunk.review.previousHunk" = ["[", "H"]
 "hunk.review.nextHunk" = ["]", "h"]
+"hunk.review.previousFile" = ["F"]
+"hunk.review.nextFile" = ["f"]
 
 [themes.delta]
 base = "monokai"
-label = "Delta"
+label = "delta"
 background = "#0d0d0d"
-panel = "#264f78"
+panel = "#0d0d0d"
 text = "#ffffff"
-panelAlt = "#1a1a1a"
+border = "#0d73cc"
+panelAlt = "#0d0d0d"
 contextBg = "#0d0d0d"
 contextContentBg = "#0d0d0d"
 lineNumberBg = "#0d0d0d"
@@ -32,3 +37,29 @@ removedContentBg = "#3f0001"
 addedSignColor = "#00ff00"
 removedSignColor = "#ff0000"
 lineNumberFg = "#444444"
+
+[themes.gitlab]
+base = "houston"
+label = "gitlab"
+addedBg = "#82b482"
+addedContentBg = "#3f7a33"
+removedBg = "#e98282"
+removedContentBg = "#933036"
+addedSignColor = "#6fc4a9"
+removedSignColor = "#f2868f"
+lineNumberFg = "#616364"
+border = "#0d73cc"
+
+[themes.gitlab.syntax_scopes]
+"comment" = "#75715e"
+"punctuation.definition.comment" = "#75715e"
+"string" = "#e6db74"
+"keyword" = "#f92672"
+"storage" = "#f92672"
+"entity.name.tag" = "#f92672"
+"entity.name.function" = "#a6e22e"
+"entity.other.attribute-name" = "#a6e22e"
+"constant" = "#ae81ff"
+"support.type" = "#66d9ef"
+"storage.type" = "#66d9ef"
+"variable" = "#f8f8f2"
