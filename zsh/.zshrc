@@ -137,3 +137,5 @@ export NPM_CONFIG_IGNORE_SCRIPTS=true
 # source /usr/bin/virtualenvwrapper.sh
 
 _cached_init wt wt config shell init zsh
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi

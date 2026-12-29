@@ -1,5 +1,5 @@
 [post-start]
-link = "ln -sfn {{ primary_worktree_path }}/mise.toml {{ worktree_path }}/mise.toml && ln -sfn {{ primary_worktree_path }}/.ignore {{ worktree_path }}/.ignore"
+link = "main=$(git -C {{ worktree_path }} worktree list --porcelain | sed -n '1s/^worktree //p') && ln -sfn \"$main/mise.toml\" {{ worktree_path }}/mise.toml && ln -sfn \"$main/.ignore\" {{ worktree_path }}/.ignore"
 
 [projects]
 
