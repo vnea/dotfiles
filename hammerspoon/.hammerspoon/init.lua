@@ -32,7 +32,8 @@ local LEFT_MASK = { ctrl = 0x1, shift = 0x2, cmd = 0x8, alt = 0x20 }
 local terminals = {
   "^com%.apple%.Terminal$", "^com%.googlecode%.iterm2$", "^co%.zeit%.hyperterm$",
   "^co%.zeit%.hyper$", "^io%.alacritty$", "^org%.alacritty$",
-  "^net%.kovidgoyal%.kitty$", "^com%.mitchellh%.ghostty$",
+  "^net%.kovidgoyal%.kitty$", "^net%.kovidgoyal%.kitty%-quick%-access$",
+  "^com%.mitchellh%.ghostty$",
 }
 
 local remoteDesktops = {

@@ -42,3 +42,11 @@ thefuck/.config/thefuck/__pycache__
 
 # tmux
 tmux/.config/tmux/plugins
+
+# omniwm
+omniwm/.config/omniwm/omniwm-config.d.luau
+omniwm/.config/omniwm/.backups/
+omniwm/.config/omniwm/.install-*
+omniwm/.config/omniwm/shell/default/
+omniwm/.config/omniwm/shell/omniwm.d.luau
+omniwm/.config/omniwm/shell/.luaurc

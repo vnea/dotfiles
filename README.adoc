@@ -392,6 +392,20 @@ rm -rf ~/.config/aerospace && stow aerospace
 
 :sectnums:
 
+== OmniWM (Mac)
+:sectnums!:
+
+Link: https://github.com/OmniNull/OmniWM
+
+=== Installation
+
+[source,shell]
+----
+rm -rf ~/.config/omniwm && stow omniwm
+----
+
+:sectnums:
+
 == Karabiner (Mac)
 :sectnums!:
 
@@ -456,6 +470,7 @@ rm -rf ~/.config/worktrunk && stow worktrunk
 ----
 
 :sectnums:
+
 == Hammerspoon
 :sectnums!:
 
@@ -469,6 +484,7 @@ rm -rf ~/.hammerspoon/init.lua && stow hammerspoon
 ----
 
 :sectnums:
+
 == Hunk
 :sectnums!:
 
@@ -482,6 +498,7 @@ rm -rf ~/.config/hunk/config.toml && stow hunk
 ----
 
 :sectnums:
+
 == Sofka
 :sectnums!:
 
