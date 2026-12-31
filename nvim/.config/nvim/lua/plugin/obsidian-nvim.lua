@@ -1,11 +1,11 @@
 return {
-    "epwalsh/obsidian.nvim",
+    "obsidian-nvim/obsidian.nvim",
     version = "*",
     cond = function()
         return string.find(vim.fn.getcwd(), "Obsidian Vault") ~= nil
     end,
-    dependencies = { "nvim-lua/plenary.nvim" },
     opts = {
+        legacy_commands = false,
         workspaces = {
             {
                 name = "personal",

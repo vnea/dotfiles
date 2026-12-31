@@ -69,7 +69,7 @@ return {
             "<C-n>",
             function()
                 if string.find(vim.fn.getcwd(), "Obsidian Vault") ~= nil then
-                    vim.cmd("ObsidianQuickSwitch")
+                    vim.cmd("Obsidian quick_switch")
                 else
                     Snacks.picker.files({
                         finder = "files",
